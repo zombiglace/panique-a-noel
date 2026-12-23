@@ -25,7 +25,9 @@
     "appId": "com.paniqueanoel3d.app",
     "productName": "Panique a Noel 3D",
     "asar": false,
-    "directories": { "output": "dist" },
+    "directories": {
+      "output": "dist"
+    },
     "files": [
       "main.js",
       "preload.js",
@@ -36,24 +38,52 @@
     ],
     "win": {
       "target": [
-        { "target": "portable", "arch": ["x64"] },
-        { "target": "zip", "arch": ["x64"] }
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
       ]
     },
     "mac": {
-      "target": [{ "target": "zip", "arch": ["x64", "arm64"] }]
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
     },
     "linux": {
       "target": [
-        { "target": "AppImage", "arch": ["x64"] },
-        { "target": "zip", "arch": ["x64"] }
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
       ]
     },
     "publish": [
       {
         "provider": "github",
-        "owner": "REMPLACE_PAR_TON_USERNAME",
-        "repo": "panique-a-noel-3d"
+        "owner": "zombiglace",
+        "repo": "panique-a-noel"
       }
     ]
   }
