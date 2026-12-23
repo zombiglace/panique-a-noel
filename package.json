@@ -1,6 +1,6 @@
 {
   "name": "panique-a-noel-3d",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "description": "Jeu FPS 3D procédural dans un centre commercial le soir de Noël",
   "main": "main.js",
   "author": "",
@@ -10,10 +10,12 @@
     "build": "electron-builder",
     "build:win": "electron-builder --win",
     "build:mac": "electron-builder --mac",
-    "build:linux": "electron-builder --linux"
+    "build:linux": "electron-builder --linux",
+    "publish": "electron-builder --publish always"
   },
   "dependencies": {
-    "three": "0.160.0"
+    "three": "0.160.0",
+    "electron-updater": "^6.1.7"
   },
   "devDependencies": {
     "electron": "^28.2.0",
@@ -23,9 +25,7 @@
     "appId": "com.paniqueanoel3d.app",
     "productName": "Panique a Noel 3D",
     "asar": false,
-    "directories": {
-      "output": "dist"
-    },
+    "directories": { "output": "dist" },
     "files": [
       "main.js",
       "preload.js",
@@ -41,15 +41,20 @@
       ]
     },
     "mac": {
-      "target": [
-        { "target": "zip", "arch": ["x64", "arm64"] }
-      ]
+      "target": [{ "target": "zip", "arch": ["x64", "arm64"] }]
     },
     "linux": {
       "target": [
         { "target": "AppImage", "arch": ["x64"] },
         { "target": "zip", "arch": ["x64"] }
       ]
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "REMPLACE_PAR_TON_USERNAME",
+        "repo": "panique-a-noel-3d"
+      }
+    ]
   }
 }
