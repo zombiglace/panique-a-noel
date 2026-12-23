@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <title>Panique à Noël 3D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="scene"></canvas>
+
+  <div id="hud" class="hidden">
+
+    <div id="crosshair"></div>
+
+    <div id="panelLeft" class="panel">
+      <h2>🎄 Liste de Noël</h2>
+      <ul id="wishItems"></ul>
+    </div>
+
+    <div id="panelRight" class="panel">
+      <div class="stat">
+        <span class="k">⏱ Temps</span>
+        <span class="v" id="timer">3:00</span>
+      </div>
+      <div class="stat">
+        <span class="k">💶 Panier</span>
+        <span class="v" id="budget">0 € / 200 €</span>
+      </div>
+      <div id="budgetBar"><div id="budgetFill"></div></div>
+      <div class="stat small">
+        <span class="k">🎁 Trouvés</span>
+        <span class="v" id="found">0 / 5</span>
+      </div>
+    </div>
+
+    <div id="combo">
+      <span class="combo-mult">×1</span>
+      <span class="combo-label">COMBO</span>
+    </div>
+
+    <div id="prompt" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+
+    <div id="help">
+      <kbd>ZQSD</kbd> / <kbd>WASD</kbd> se déplacer · <kbd>Souris</kbd> regarder ·
+      <kbd>E</kbd> / <kbd>Clic</kbd> interagir · <kbd>Maj</kbd> courir · <kbd>R</kbd> reposer · <kbd>F3</kbd> debug
+    </div>
+
+    <div id="pauseHint" class="hidden">Cliquez pour reprendre</div>
+  </div>
+
+  <div id="startScreen" class="overlay">
+    <div class="card">
+      <h1>🎁 Panique à Noël 3D</h1>
+      <p class="sub">Le centre commercial ferme dans <strong>3 minutes</strong>.</p>
+      <p>
+        Trouvez les <strong>5 cadeaux</strong> de votre liste de Noël en respectant
+        votre budget de <strong>200 €</strong>, puis passez en caisse avant la fermeture.
+      </p>
+      <p>
+        <strong>⚠️ Attention :</strong> à mi-temps, <strong>les prix augmentent de 40 %</strong> !
+        Enchaînez aussi les cadeaux rapidement pour déclencher des <strong>combos</strong>.
+      </p>
+      <ul class="tips">
+        <li><b>ZQSD / WASD</b> — se déplacer</li>
+        <li><b>Souris</b> — regarder autour de soi</li>
+        <li><b>E</b> ou <b>Clic gauche</b> — inspecter / prendre un article</li>
+        <li><b>Maj</b> — courir</li>
+        <li><b>R</b> — reposer le dernier article</li>
+      </ul>
+      <button id="startBtn">Entrer dans le magasin</button>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="card">
+      <h1 id="endTitle">…</h1>
+      <p id="endText"></p>
+      <div id="endScore"></div>
+      <button id="restartBtn">Rejouer</button>
+    </div>
+  </div>
+
+  <script type="module" src="renderer.js"></script>
+</body>
+</html>
